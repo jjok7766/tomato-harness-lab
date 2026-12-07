@@ -1,1 +1,2 @@
 task_id,method,start,end,edits,tests_pass,cost_usd,note
+1-1,prompt node,12:07,14:00,0,true,0,분석 기록 없음
