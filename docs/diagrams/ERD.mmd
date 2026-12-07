@@ -1,0 +1,25 @@
+%% ERD — 할 일 게시판 2차 개발(SQLite). 이번 2차 개발로 새로 생기는 엔티티 · 컬럼은 표시 이름 끝에 「(신규)」 만 적는다.
+%% 사원 → 할 일 → 댓글 한 줄로 이어지도록 선언해 선이 겹치지 않게 한다.
+%% 첨부 목록 · 메일 outbox 는 DB 저장 여부가 미결(Q-09)이라 넣지 않았다.
+erDiagram
+  direction LR
+  EMPLOYEES["EMPLOYEES(신규)"] {
+    INTEGER id PK "사원 번호(키 미결 Q-23)"
+    TEXT name "사원 이름(그 밖의 항목 미결 Q-07)"
+  }
+  TASKS {
+    INTEGER id PK "할 일 번호"
+    TEXT title "제목 1~100자"
+    TEXT due "마감일 YYYY-MM-DD, 없으면 NULL"
+    TEXT status "todo · doing · done"
+    INTEGER assignee_id FK "담당자(신규)"
+  }
+  COMMENTS {
+    INTEGER id PK "댓글 번호"
+    INTEGER task_id FK "할 일 번호"
+    TEXT author "작성자 — 요청 헤더 사용자 이름"
+    TEXT body "본문(길이 미결 Q-15)"
+    INTEGER deleted "삭제 표시 0 · 1(신규)"
+  }
+  EMPLOYEES |o--o{ TASKS : "담당"
+  TASKS ||--o{ COMMENTS : "댓글"
